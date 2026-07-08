@@ -126,6 +126,7 @@ export const ContactSection = () => {
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ duration: 0.8 }}
+            className="flex flex-col items-center lg:items-start text-center lg:text-left"
           >
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 rounded-full bg-purple-500" />
@@ -136,13 +137,13 @@ export const ContactSection = () => {
               Let's <span className="text-purple-500">Connect</span>
             </h2>
             
-            <p className="text-white/60 text-lg leading-relaxed mb-12 max-w-md">
+            <p className="text-white/60 text-lg leading-relaxed mb-12 max-w-md mx-auto lg:mx-0">
               Ready to start a project? Access my secure terminal to send an encrypted message directly to my inbox.
             </p>
 
-            <div className="space-y-8 mb-12">
+            <div className="space-y-8 mb-12 flex flex-col items-center lg:items-start w-full">
               {contactInfo.map((info, idx) => (
-                <a key={idx} href={info.href} className="flex items-center gap-6 group w-fit">
+                <a key={idx} href={info.href} className="flex items-center gap-6 group w-fit text-left">
                   <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 group-hover:border-purple-500/50 transition-all duration-300 shadow-inner">
                     {info.icon}
                   </div>
@@ -154,7 +155,7 @@ export const ContactSection = () => {
               ))}
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex gap-4 justify-center lg:justify-start">
               <a href="https://github.com/anushatechnologies" target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/5 hover:bg-purple-600 flex items-center justify-center text-white/80 hover:text-white transition-colors duration-300">
                 <Github size={20} />
               </a>
@@ -175,7 +176,7 @@ export const ContactSection = () => {
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="h-[500px]"
+            className="h-[500px] w-full max-w-[600px] mx-auto lg:mx-0"
           >
             <div 
               className="w-full h-full rounded-2xl overflow-hidden bg-[#0A0A0A] border border-white/10 flex flex-col font-mono shadow-[0_0_50px_rgba(139,92,246,0.15)] cursor-text"

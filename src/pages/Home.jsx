@@ -2,7 +2,6 @@ import { lazy, Suspense, useState, useEffect } from "react";
 import { Navbar } from "../components/Navbar";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { CustomCursor } from "@/components/CustomCursor";
-import { AudioController } from "@/components/AudioController";
 import { HeroSection } from "../components/HeroSection";
 import { SEO } from "../components/SEO";
 import { Preloader } from "../components/Preloader";
@@ -54,7 +53,6 @@ export const Home = () => {
       <div className={`min-h-screen bg-background text-foreground overflow-x-hidden font-sans transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>
         <ScrollProgress />
         <CustomCursor />
-      <AudioController />
       <SEO 
         title="Venkatarao Dama | Premium Full Stack Developer"
         description="World-class portfolio of Venkatarao Dama, specializing in Java, Spring Boot, React, and AWS."
