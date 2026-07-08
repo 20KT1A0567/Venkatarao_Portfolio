@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-accent: 'Poppins', sans-serif;
+
+  --color-background: #070B17;
+  --color-surface: #0E1228;
+  --color-surface-light: #121633;
+  
+  --color-primary: #8b5cf6;
+  --color-secondary: #ec4899;
+  --color-accent: #3b82f6;
+}
+
+@layer base {
+  body {
+    @apply bg-[#070B17] text-white antialiased font-sans transition-colors duration-300;
+    background-color: #070B17;
+  }
+  
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: -1;
+    pointer-events: none;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 30%),
+      radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 30%),
+      radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.15), transparent 30%);
+    background-attachment: fixed;
+    background-size: 100% 100%;
+    animation: mesh-warp 25s ease-in-out infinite alternate;
+  }
+
+  body::after {
+    background-image: 
+      radial-gradient(circle at 75% 80%, rgba(59, 130, 246, 0.1), transparent 30%),
+      radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.1), transparent 30%);
+    animation: mesh-warp 30s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes mesh-warp {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  
+  ::selection {
+    background: rgba(139, 92, 246, 0.4); /* Tailwind purple-500 with opacity */
+    color: white;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070B17;
+    border-left: 1px solid rgba(139, 92, 246, 0.1);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #8b5cf6;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ec4899;
+  }
+}
+
+/* Premium Utilities */
+@utility container-custom {
+  @apply max-w-7xl mx-auto px-6 md:px-12;
+}
+
+@utility glass-card {
+  @apply bg-[#0E1228]/70 backdrop-blur-xl border border-white/5 rounded-[24px] shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+}
+
+@utility glass-card-hover {
+  @apply transition-all duration-500 hover:-translate-y-2 hover:border-purple-500/30 hover:shadow-[0_0_40px_rgba(139,92,246,0.15)];
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-500 to-blue-500;
+}
+
+@utility btn-primary {
+  @apply relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium px-8 py-3 rounded-full transition-all duration-300 hover:shadow-[0_0_20px_rgba(139,92,246,0.5)] hover:scale-105 active:scale-95 flex items-center justify-center gap-2;
+}
+
+@utility btn-secondary {
+  @apply relative overflow-hidden bg-white/5 border border-white/10 text-white font-medium px-8 py-3 rounded-full transition-all duration-300 hover:bg-white/10 hover:border-white/20 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 backdrop-blur-md;
+}
+
+@utility tag-pill {
+  @apply px-3 py-1 text-xs font-semibold rounded-full bg-white/5 border border-white/10 text-white/80;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@utility animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(300%) skewX(-20deg); }
+}
+
+@utility animate-sweep {
+  animation: sweep 2s ease-in-out infinite;
+}
